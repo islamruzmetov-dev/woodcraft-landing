@@ -1,0 +1,51 @@
+@use 'kit/variables' as *;
+@use 'kit/mixins' as *;
+
+@media (max-width: $bp-mobile) {
+  .menu {
+    padding: $spacing-sm $spacing-sm;
+
+    &__list {
+      display: none;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      background-color: rgb(15 10 5 / 97%);
+
+      @include flex-column-center;
+
+      gap: $spacing-xl;
+      z-index: 100;
+
+      &--open {
+        display: flex;
+      }
+    }
+
+    &__link {
+      font-size: $font-size-xl;
+    }
+
+    &__burger {
+      display: flex;
+      z-index: 200;
+
+      &--open {
+        .menu__burger-line:nth-child(1) {
+          transform: translateY(10px) rotate(45deg);
+        }
+
+        .menu__burger-line:nth-child(2) {
+          opacity: 0;
+        }
+
+        .menu__burger-line:nth-child(3) {
+          transform: translateY(-10px) rotate(-45deg);
+        }
+      }
+    }
+  }
+}

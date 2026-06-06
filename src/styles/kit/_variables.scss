@@ -1,0 +1,51 @@
+// Colors
+$color-accent: #c49a22;
+$color-accent-hover: #a07d18;
+$color-dark: #1c1c1c;
+$color-dark-overlay: rgb(28 28 28 / 65%);
+$color-light-bg: #f2ede4;
+$color-white: #fff;
+$color-text-dark: #2a2a2a;
+$color-text-light: #fff;
+$color-text-muted: rgb(255 255 255 / 75%);
+$color-footer-bg: #111;
+
+// Typography
+$font-primary: 'Oswald', 'font-osvald', sans-serif;
+$font-secondary: 'Open Sans', sans-serif;
+$font-size-base: 16px;
+$font-size-sm: 14px;
+$font-size-lg: 18px;
+$font-size-xl: 24px;
+$font-size-2xl: 36px;
+$font-size-3xl: 52px;
+$font-size-4xl: 72px;
+$font-weight-light: 300;
+$font-weight-regular: 400;
+$font-weight-medium: 500;
+$font-weight-bold: 700;
+
+// Spacing
+$spacing-xs: 8px;
+$spacing-sm: 16px;
+$spacing-md: 24px;
+$spacing-lg: 40px;
+$spacing-xl: 64px;
+$spacing-2xl: 96px;
+$spacing-3xl: 120px;
+
+// Layout
+$container-max-width: 1200px;
+$container-padding: 40px;
+
+// Breakpoints
+$bp-mobile: 600px;
+$bp-tablet: 768px;
+
+// Transitions
+$transition-base: 0.3s ease;
+$transition-slow: 0.5s ease;
+
+// Border
+$border-btn: 2px solid $color-white;
+$border-btn-dark: 2px solid $color-dark;

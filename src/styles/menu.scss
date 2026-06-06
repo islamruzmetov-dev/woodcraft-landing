@@ -1,0 +1,69 @@
+@use 'kit/variables' as *;
+@use 'kit/mixins' as *;
+
+.menu {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  padding: $spacing-md $container-padding;
+
+  @include flex-center;
+
+  &__list {
+    display: flex;
+    align-items: center;
+    gap: $spacing-lg;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  &__item {
+    position: relative;
+  }
+
+  &__link {
+    font-family: $font-primary;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    color: $color-white;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+
+    @include menu-link-hover;
+
+    &:hover,
+    &:focus {
+      color: $color-accent;
+    }
+  }
+
+  &__burger {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 22px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    position: absolute;
+    right: $container-padding;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  &__burger-line {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: $color-white;
+    transition:
+      transform $transition-base,
+      opacity $transition-base;
+  }
+}

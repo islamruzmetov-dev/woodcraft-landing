@@ -1,0 +1,61 @@
+@use 'kit/variables' as *;
+@use 'kit/mixins' as *;
+
+.video-section {
+  position: relative;
+  min-height: 70vh;
+
+  @include bg-cover('../assets/video-bg.jpg');
+  @include flex-center;
+
+  overflow: hidden;
+
+  &__overlay {
+    @include overlay(rgba(15, 10, 5, 0.72));
+  }
+
+  &__content {
+    position: relative;
+    z-index: 2;
+
+    @include flex-column-center;
+
+    text-align: center;
+    padding: $spacing-xl $container-padding;
+  }
+
+  &__title {
+    @include heading-display;
+
+    font-size: $font-size-3xl;
+    color: $color-white;
+    margin: 0 0 $spacing-xl;
+    line-height: 1.2;
+  }
+
+  &__btn {
+    @include btn-base;
+    @include flex-center;
+
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 3px solid $color-white;
+    background: transparent;
+    color: $color-white;
+    font-size: $font-size-xl;
+    padding: 0;
+    cursor: pointer;
+
+    &:hover,
+    &:focus {
+      background-color: $color-accent;
+      border-color: $color-accent;
+      transform: scale(1.15) rotate(360deg);
+      transition:
+        transform 0.6s ease,
+        background-color $transition-base,
+        border-color $transition-base;
+    }
+  }
+}

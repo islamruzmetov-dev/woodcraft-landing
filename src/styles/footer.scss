@@ -1,0 +1,84 @@
+@use 'kit/variables' as *;
+@use 'kit/mixins' as *;
+
+.footer {
+  background-color: $color-footer-bg;
+  padding: $spacing-xl $container-padding $spacing-lg;
+
+  @include flex-column-center;
+
+  gap: $spacing-md;
+
+  &__top {
+    @include flex-center;
+
+    margin-bottom: $spacing-sm;
+  }
+
+  &__logo {
+    width: 80px;
+    height: auto;
+    opacity: 0.9;
+  }
+
+  &__nav {
+    margin-bottom: $spacing-sm;
+  }
+
+  &__nav-list {
+    display: flex;
+    align-items: center;
+    gap: $spacing-lg;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  &__nav-item {
+    position: relative;
+  }
+
+  &__nav-link {
+    font-family: $font-primary;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-regular;
+    color: rgb(255 255 255 / 70%);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+
+    @include menu-link-hover;
+
+    &:hover,
+    &:focus {
+      color: $color-accent;
+    }
+  }
+
+  &__bottom {
+    @include flex-column-center;
+
+    gap: $spacing-xs;
+  }
+
+  &__email {
+    font-family: $font-secondary;
+    font-size: $font-size-base;
+    color: $color-accent;
+    text-decoration: none;
+    letter-spacing: 1px;
+
+    &:hover,
+    &:focus {
+      text-decoration: underline;
+    }
+  }
+
+  &__copy {
+    font-family: $font-secondary;
+    font-size: $font-size-sm;
+    color: rgb(255 255 255 / 40%);
+    margin: 0;
+    letter-spacing: 1px;
+  }
+}

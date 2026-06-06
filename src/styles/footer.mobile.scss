@@ -1,0 +1,14 @@
+@use 'kit/variables' as *;
+@use 'kit/mixins' as *;
+
+@media (max-width: $bp-mobile) {
+  .footer {
+    padding: $spacing-lg $spacing-sm;
+
+    &__nav-list {
+      flex-direction: column;
+      gap: $spacing-md;
+      text-align: center;
+    }
+  }
+}

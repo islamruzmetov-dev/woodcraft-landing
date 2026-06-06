@@ -1,0 +1,58 @@
+@use 'kit/variables' as *;
+@use 'kit/mixins' as *;
+
+.text-section {
+  background-color: $color-light-bg;
+  padding: $spacing-3xl $container-padding;
+
+  &__headline {
+    @include heading-display;
+
+    max-width: $container-max-width;
+    margin: 0 auto $spacing-xl;
+    font-size: $font-size-3xl;
+    color: $color-text-dark;
+    line-height: 1.15;
+  }
+
+  &__content {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: $spacing-xl;
+    max-width: $container-max-width;
+    margin: 0 auto $spacing-xl;
+  }
+
+  &__col {
+    flex: 1;
+  }
+
+  &__text {
+    font-family: $font-secondary;
+    font-size: $font-size-base;
+    font-weight: $font-weight-light;
+    color: $color-text-dark;
+    line-height: 1.8;
+    margin: 0;
+  }
+
+  &__btn {
+    @include btn-base;
+
+    display: block;
+    width: fit-content;
+    margin: 0 auto;
+    margin-left: auto;
+    border: $border-btn-dark;
+    color: $color-text-dark;
+    background: transparent;
+    max-width: $container-max-width;
+
+    &:hover,
+    &:focus {
+      background-color: $color-text-dark;
+      color: $color-white;
+      transform: rotate(-3deg) scale(1.05);
+    }
+  }
+}

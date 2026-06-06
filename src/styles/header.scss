@@ -1,0 +1,97 @@
+@use 'kit/variables' as *;
+@use 'kit/mixins' as *;
+
+@font-face {
+  font-family: font-osvald;
+  src: url('../assets/fonts/font-osvald.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+.header {
+  position: relative;
+  min-height: 100vh;
+
+  @include bg-cover('../assets/stars.png');
+  @include flex-column-center;
+
+  &::before {
+    content: '';
+
+    @include overlay(rgba(20, 16, 10, 0.7));
+  }
+
+  &__content {
+    position: relative;
+    z-index: 2;
+
+    @include flex-column-center;
+
+    text-align: center;
+    padding: $spacing-3xl $container-padding $spacing-xl;
+    margin-top: 60px;
+  }
+
+  &__logo {
+    width: 120px;
+    height: auto;
+    margin-bottom: $spacing-lg;
+    animation: logo-spin-zoom 6s ease-in-out infinite;
+  }
+
+  &__title {
+    @include heading-display;
+
+    font-size: $font-size-4xl;
+    color: $color-white;
+    margin: 0 0 $spacing-md;
+    line-height: 1.05;
+  }
+
+  &__subtitle {
+    font-family: $font-secondary;
+    font-size: $font-size-lg;
+    font-weight: $font-weight-light;
+    color: $color-text-muted;
+    margin: 0 0 $spacing-xl;
+    line-height: 1.6;
+  }
+
+  &__btn {
+    @include btn-base;
+
+    border: $border-btn;
+    color: $color-white;
+    background: transparent;
+
+    &:hover,
+    &:focus {
+      background-color: $color-accent;
+      border-color: $color-accent;
+      transform: rotate(3deg) scale(1.05);
+    }
+  }
+}
+
+// Logo animation
+@keyframes logo-spin-zoom {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+
+  25% {
+    transform: rotate(90deg) scale(1.15);
+  }
+
+  50% {
+    transform: rotate(180deg) scale(1);
+  }
+
+  75% {
+    transform: rotate(270deg) scale(1.15);
+  }
+
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}

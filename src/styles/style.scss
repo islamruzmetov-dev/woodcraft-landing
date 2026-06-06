@@ -1,0 +1,39 @@
+@use 'kit/variables' as *;
+@use 'kit/mixins' as *;
+@use 'menu';
+@use 'header';
+@use 'text-section';
+@use 'video-section';
+@use 'footer';
+@use 'mobile';
+
+// Global reset and base styles
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: $font-secondary;
+  font-size: $font-size-base;
+  color: $color-text-dark;
+  background-color: $color-white;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.btn {
+  @include btn-base;
+}
