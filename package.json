@@ -3,7 +3,7 @@
     "test": "jest --reporters=jest-junit",
     "build": "echo \"Dummy build script for Autocode\"",
     "compile": "sass src/styles/style.scss src/dist/style.css --no-source-map",
-    "prod": "npm run compile && purgecss --css src/dist/style.css --content src/index.html --output src/dist/ && postcss src/dist/style.css --config postcss.config.js --output src/dist/style.min.css",
+    "prod": "npm run compile && purifycss src/dist/style.css src/index.html --out src/dist/style.css && postcss src/dist/style.css --config postcss.config.js --output src/dist/style.min.css",
     "lint": "stylelint \"src/styles/**/*.scss\" --fix",
     "format": "prettier --write \"src/styles/**/*.scss\""
   },
